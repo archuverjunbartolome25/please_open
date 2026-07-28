@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HAPPY BIRTHDAY BEBE!</title>
+    <style>
+        :root {
+            --pink: #8b5cf6;
+            --rose: #c084fc;
+            --cream: #f8f3ff;
+            --text: #4b2e63;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(135deg, #f6ebff, #ead8ff);
+            color: var(--text);
+            padding: 24px;
+        }
+
+        .page {
+            display: none;
+            width: min(100%, 860px);
+            background: rgba(255,255,255,0.97);
+            border-radius: 28px;
+            padding: 32px;
+            box-shadow: 0 20px 50px rgba(107, 76, 161, 0.2);
+            border: 1px solid #e3cdfd;
+        }
+
+        .page.active { display: block; }
+
+        .envelope-card {
+            text-align: center;
+            padding: 24px;
+        }
+
+        .envelope {
+            width: 220px;
+            height: 140px;
+            margin: 20px auto 24px;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .envelope:hover { transform: translateY(-4px); }
+
+        .envelope .flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 70%;
+            background: linear-gradient(135deg, var(--pink), var(--rose));
+            clip-path: polygon(0 100%, 50% 0, 100% 100%);
+            transform-origin: top;
+            transition: transform 0.7s ease;
+        }
+
+        .envelope .body {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 70%;
+            background: #faf5ff;
+            border: 2px solid #d8b4fe;
+            border-radius: 0 0 16px 16px;
+        }
+
+        .envelope.open .flap {
+            transform: rotateX(180deg);
+        }
+
+        h1 {
+            font-size: clamp(1.8rem, 3.3vw, 2.7rem);
+            margin: 10px 0 8px;
+            color: var(--pink);
+        }
+
+        .subtext {
+            font-size: 1rem;
+            line-height: 1.8;
+            margin-bottom: 16px;
+        }
+
+        .button-row {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        .top-actions {
+            display: flex;
+            justify-content: flex-start;
+            margin-bottom: 16px;
+        }
+
+        button {
+            background: linear-gradient(135deg, var(--pink), var(--rose));
+            color: white;
+            border: none;
+            border-radius: 999px;
+            padding: 12px 20px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(139, 92, 246, 0.24);
+        }
+
+        .message-page {
+            text-align: left;
+        }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        .photo-card {
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 10px 24px rgba(91, 52, 128, 0.12);
+            background: #fff;
+        }
+
+        .photo-card img {
+            display: block;
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .photo-card p {
+            padding: 10px 12px 14px;
+            margin: 0;
+            font-size: 0.95rem;
+            color: #6b4e83;
+        }
+
+        .message-box {
+            background: linear-gradient(135deg, #fcf7ff, #f3e8ff);
+            border: 1px solid #e4c8ff;
+            border-radius: 20px;
+            padding: 22px;
+            line-height: 1.9;
+            font-size: 1.04rem;
+        }
+
+        .heart {
+            color: var(--pink);
+            font-size: 1.2rem;
+        }
+
+        @media (max-width: 640px) {
+            .page { padding: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <audio id="birthdayAudio" autoplay loop playsinline preload="auto">
+        <source src="/audio/happybirthday.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="page active" id="surprisePage">
+        <div class="envelope-card">
+            <h1>Happy Birthday, Bebe!</h1>
+            <p class="subtext">A little surprise is waiting inside. Open the envelope and see what’s inside.</p>
+            <div class="envelope" id="envelope" onclick="openEnvelope()">
+                <div class="flap"></div>
+                <div class="body"></div>
+            </div>
+            <div class="button-row">
+                <button onclick="openEnvelope()">Open Envelope</button>
+                <button onclick="showPhotos()">Show Pictures</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="page" id="messagePage">
+        <div class="top-actions">
+            <button onclick="showSurprise()">Back</button>
+        </div>
+        <div class="message-box">
+            <h1>Happy Birthday, BEBE!</h1>
+            <p>
+                Bebe, today is your day, at ang gusto ko lang sa birthday mo ay maging masaya ka, mahalin ka nang sobra, at maramdaman mo kung gaano ka importante sakin. 
+                Sa bawat araw, gusto kong maging bahagi ng iyong saya, ng iyong pangarap, at ng iyong mga maliit na kwento. 
+                Kahit gaano man kadami ang pagsubok, gusto kong laging nandiyan para sa iyo, para hindi ka mag-isa sa kahit anong paglalakbay mo.
+            </p>
+            <p>
+                Sana sa birthday mo ngayon, maramdaman mo ang pagmamahal ko sa iyo, hindi lang sa salita, kundi sa bawat pag-iisip, bawat panahong iniisip kita, at sa bawat wish na ipinapanalangin ko para sa iyo.
+                Ikaw ang nagbibigay ng saya sa buhay ko, at hindi ko maipapaliwanag kung gaano kita kamahal. 
+                I hope this year brings you more joy, more peace, and more reasons to smile. You deserve all the love in the world, Bebe. <span class="heart">💖</span>
+            </p>
+            <p>
+                Happy birthday again bebe ko. I love you more than words can say.
+            </p>
+        </div>
+    </div>
+
+    <div class="page" id="photosPage">
+        <div class="top-actions">
+            <button onclick="showSurprise()">Back</button>
+        </div>
+        <h1>Photo Album</h1>
+        <p class="subtext">Every photo reminds me of how beautiful our story is. Sana madagdagan pa ang photo album na ito at marami pang date or gala.</p>
+        <div class="photo-grid">
+            <div class="photo-card">
+                <img src="photos/1.jfif" alt="Memory 1">
+                <p>Nung Birthday ko.</p>
+            </div>
+            <div class="photo-card">
+                <img src="photos/2.jfif" alt="Memory 2">
+                <p>Stolen pic nung bday ko haha.</p>
+            </div>
+            <div class="photo-card">
+                <img src="photos/3.jfif" alt="Memory 3">
+                <p>First date natin sa kapehan ni Jho.</p>
+            </div>
+            <div class="photo-card">
+                <img src="photos/4.jfif" alt="Memory 4">
+                <p>Tonton's haha binalikan ang dati.</p>
+            </div>
+            <div class="photo-card">
+                <img src="photos/5.jfif" alt="Memory 5">
+                <p>Sa terminal ng SM Calamba pauwi.</p>
+            </div>
+            <div class="photo-card">
+                <img src="photos/6.jfif" alt="Memory 6">
+                <p>Nanood tayo ng sine.</p>
+            </div>
+            <div class="photo-card">
+                <img src="photos/7.jfif" alt="Memory 7">
+                <p>Sa SM Sta. Rosa, nag photo booth tayo.</p>
+            </div>
+            <div class="photo-card">
+                <img src="photos/8.jfif" alt="Memory 8">
+                <p><3</p>
+            </div>
+            <div class="photo-card">
+                <img src="photos/9.jfif" alt="Memory 9">
+                <p>SAMGYUPSAL.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const birthdayAudio = document.getElementById('birthdayAudio');
+        let musicStarted = false;
+
+        function playBackgroundMusic() {
+            if (!birthdayAudio || musicStarted) return;
+
+            birthdayAudio.loop = true;
+            birthdayAudio.volume = 0.8;
+            birthdayAudio.currentTime = 0;
+
+            const playPromise = birthdayAudio.play();
+            if (playPromise && typeof playPromise.then === 'function') {
+                playPromise.catch(() => {});
+            }
+
+            musicStarted = true;
+        }
+
+        window.addEventListener('load', () => {
+            setTimeout(playBackgroundMusic, 200);
+        });
+
+        document.addEventListener('click', playBackgroundMusic, { once: true });
+        document.addEventListener('touchstart', playBackgroundMusic, { once: true });
+
+        function openEnvelope() {
+            playBackgroundMusic();
+            document.getElementById('envelope').classList.add('open');
+            setTimeout(() => {
+                document.getElementById('surprisePage').classList.remove('active');
+                document.getElementById('messagePage').classList.add('active');
+            }, 700);
+        }
+
+        function showPhotos() {
+            playBackgroundMusic();
+            document.getElementById('surprisePage').classList.remove('active');
+            document.getElementById('messagePage').classList.remove('active');
+            document.getElementById('photosPage').classList.add('active');
+        }
+
+        function showSurprise() {
+            playBackgroundMusic();
+            document.getElementById('messagePage').classList.remove('active');
+            document.getElementById('photosPage').classList.remove('active');
+            document.getElementById('surprisePage').classList.add('active');
+            document.getElementById('envelope').classList.remove('open');
+        }
+    </script>
+</body>
+</html>
